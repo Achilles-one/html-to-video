@@ -1,14 +1,16 @@
 # HTML to Video · 动态网页导出器
 
+## [下载 Windows x64 便携版（ZIP，52.9 MiB）](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-v0.1.1-Windows-x64.zip)
+
+**v0.1.1 Beta** · Windows 10 / 11 · 未签名 · [SHA-256 校验文件](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-v0.1.1-Windows-x64.zip.sha256) · [发布说明](https://github.com/Achilles-one/html-to-video/releases/tag/v0.1.1)
+
+下载后选择「全部解压」，双击 `HTML-to-Video.exe`。需要 Chrome 或 Edge。首次导出时，如果没有可用的 FFmpeg，程序会提示下载。
+
 将本地 HTML 动画导出为高清 MP4，适合电子贺卡、粒子特效、动态圣诞树和 Canvas 创意网页。支持批量转换，**每段视频会自动保存一张相同分辨率的首帧 PNG**。原始网页保持不变。
-
-**[Windows x64 便携版发布页](https://github.com/Achilles-one/html-to-video/releases)** · v0.1.1 Beta · Windows 10 / 11
-
-当前仅发布源码，可按下方[开发与构建](#开发与构建)说明运行。便携版发布后，在 Releases 的 Assets 中选择 `HTML-to-Video-v0.1.1-Windows-x64.zip`。标有 Source code 的压缩包只包含源码。
 
 ## 第一次使用
 
-1. 右键 ZIP，选择「全部解压」，保留整个文件夹。双击 `HTML-to-Video.exe`。
+1. 打开解压后的程序。请保留整个文件夹，单独移出 EXE 会导致启动失败。
 2. 点击「＋ 添加」，选择一个或多个可信的 `.html` 或 `.htm` 文件。网页引用的图片、脚本和字体请保留在原来的相对位置。
 3. 如需查看动画，点击文件旁的「查看网页」或双击文件名。确认后，网页会在独立浏览器窗口中播放。只添加文件不会运行网页。
 4. 选择画面比例和输出位置，点击「导出 MP4」或「批量导出 MP4」。默认设置是 **1080 × 1440、30 FPS、3 秒**，动画先运行 1.2 秒再开始取帧。
@@ -56,7 +58,7 @@
 
 **如何核对下载文件？**
 
-当前版本未签名，Windows 可能显示 SmartScreen 提示。请从项目 Releases 下载 ZIP 和同名 `.sha256` 文件。在下载目录用 PowerShell 运行以下命令，将结果与校验文件对比。来源不明或校验不符时停止运行，请勿关闭系统防护。
+当前版本未签名，Windows 可能显示 SmartScreen 提示。请下载上方的 ZIP 和 [SHA-256 校验文件](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-v0.1.1-Windows-x64.zip.sha256)。在下载目录用 PowerShell 运行以下命令，将结果与校验文件对比。来源不明或校验不符时停止运行，请勿关闭系统防护。
 
 ```powershell
 Get-FileHash .\HTML-to-Video-v0.1.1-Windows-x64.zip -Algorithm SHA256

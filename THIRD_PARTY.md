@@ -12,7 +12,7 @@
 | [PyInstaller](https://pyinstaller.org/en/stable/license.html) | GPL 及引导程序例外，pyinstaller-COPYING.txt |
 | Chrome / Edge、本机字体 | 用户系统提供，包中不含浏览器和字体 |
 
-发布前逐项复核最终 ZIP 的 DLL、许可证和传递依赖，尤其是随 CPython 收集的 Microsoft VC Runtime 再分发条款。未完成法律审查。
+[v0.1.1 Beta 便携版](https://github.com/Achilles-one/html-to-video/releases/tag/v0.1.1) 随 CPython 提供 `VCRUNTIME140.dll` 和 `VCRUNTIME140_1.dll`。使用或再分发前，请阅读包内 `licenses/Python.txt` 和 [Microsoft 组件适用条款](https://github.com/python/cpython/blob/v3.12.10/PC/crtlicense.txt)，并保留随附声明。
 
 ## FFmpeg 9.1 Essentials · Windows x64
 

@@ -2,6 +2,8 @@
 
 ## v0.1.1 Beta
 
+[下载 Windows x64 便携版](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-v0.1.1-Windows-x64.zip) · [SHA-256 校验文件](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-v0.1.1-Windows-x64.zip.sha256) · [发布说明](https://github.com/Achilles-one/html-to-video/releases/tag/v0.1.1)
+
 - 统一为 HTML to Video（动态网页导出器），Windows x64 便携目录和版本化 ZIP。
 - 增加首次导出时确认下载 FFmpeg、双重 SHA-256 校验、编码器检查和本地缓存复用。
 - 采用左侧文件列表、右侧设置的双栏界面。按需打开独立浏览器查看动画，批量导出 MP4 时自动保存首帧 PNG，并显示每个文件的进度和错误详情。保留高级设置、复制日志和自定义帧率。默认隐藏浏览器。
