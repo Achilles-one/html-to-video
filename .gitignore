@@ -1,0 +1,26 @@
+.venv*/
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+output/
+*.log
+.ruff_cache/
+.pytest_cache/
+bin/
+*.mp4
+*.zip
+*.exe
+*.sha256
+.html-video-*/
+
+# Local development notes, discussions and drafts
+/AGENTS.md
+/TESTING.md
+/RELEASE.md
+/LICENSE.proposed
+/docs/internal/
+/discussions/
+/notes/
+/install-ffmpeg.bat
