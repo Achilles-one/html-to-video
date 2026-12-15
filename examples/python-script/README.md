@@ -46,9 +46,9 @@ ffmpeg -hide_banner -encoders | findstr /i /c:" libx264 "
 
 将可信的 `.html` 或 `.htm` 文件放进 `input`，保留图片、字体和脚本的相对路径。脚本只批量处理这个目录顶层的网页。
 
-**使用 Chrome** 时，双击「批量预览.bat」，打开 `output` 中的 PNG 检查构图。确认后双击「批量导出视频.bat」。
+双击「批量预览.bat」，打开 `output` 中的 PNG 检查构图。确认后双击「批量导出视频.bat」。脚本默认优先使用 Chrome，未安装或启动失败时自动尝试 Edge。只有 Edge 也可以直接双击运行。
 
-**只有 Edge** 时，在脚本目录的 CMD 中依次运行以下两条命令，第一条生成预览，第二条导出视频。
+如需固定使用某个浏览器，可在 CMD 中指定 `--browser chrome` 或 `--browser msedge`。手动指定后不会自动切换。例如，以下两条命令分别用 Edge 预览和导出。
 
 ```bat
 .venv\Scripts\python.exe convert.py --browser msedge --preview
@@ -69,7 +69,7 @@ Playwright 按帧推进动画时间，只截取浏览器视口内的画面。若
 REM 用 Edge 预览单个文件
 .venv\Scripts\python.exe convert.py "input\动画.html" --browser msedge --preview
 
-REM 竖屏 1080 × 1920，用 Chrome 从动画开始处导出 5 秒
+REM 竖屏 1080 × 1920，自动选择浏览器，从动画开始处导出 5 秒
 .venv\Scripts\python.exe convert.py --width 540 --height 960 --dpr 2 --fps 30 --seconds 5 --warmup 0
 ```
 

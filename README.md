@@ -21,7 +21,7 @@
 **[下载 Python 脚本版 ZIP](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-Python-Script.zip)** · [安装教程](examples/python-script/README.md) · [查看脚本源码](examples/python-script/) · [查看发布附件](https://github.com/Achilles-one/html-to-video/releases/tag/v0.1.1)
 
 - **文件名**　`HTML-to-Video-Python-Script.zip`
-- **打开方式**　按教程配置环境后，运行 `convert.py` 或双击批处理文件。
+- **打开方式**　按教程配置环境后，运行 `convert.py` 或双击批处理文件。脚本优先启动 Chrome，启动失败时自动尝试 Edge。
 - **运行环境**　需自行安装 Python 3.12、Playwright 和 Chrome 或 Edge，导出 MP4 还需配置 FFmpeg。
 
 > GitHub 自动生成的 `Source code (zip)` 是整个项目的源码，和上面两个压缩包不同。

@@ -9,7 +9,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "output"
@@ -32,9 +32,25 @@ def publish(source, stem, suffix):
             index += 1
 
 
+def launch_browser(chromium, choice):
+    channels = ("chrome", "msedge") if choice == "auto" else (choice,)
+    names = {"chrome": "Chrome", "msedge": "Edge"}
+    errors = []
+    for channel in channels:
+        try:
+            return chromium.launch(channel=channel, chromium_sandbox=True, timeout=15000)
+        except Error as exc:
+            reason = (str(exc) or "启动失败").splitlines()[0]
+            errors.append(f"{names[channel]}：{reason}")
+            if choice == "auto" and channel == "chrome":
+                print("Chrome 未安装或无法启动，正在尝试 Edge。", flush=True)
+    target = "Chrome 或 Edge" if choice == "auto" else names[choice]
+    raise RuntimeError(f"无法启动浏览器，请安装或更新 {target}。\n" + "\n".join(errors))
+
+
 def capture(html, tmp, args, frames):
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel=args.browser, chromium_sandbox=True)
+        browser = launch_browser(p.chromium, args.browser)
         try:
             context = browser.new_context(
                 viewport={"width": args.width, "height": args.height},
@@ -95,7 +111,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("html", nargs="*", type=Path, help="默认处理 input 目录")
     parser.add_argument("--preview", action="store_true", help="只保存首帧 PNG")
-    parser.add_argument("--browser", choices=["chrome", "msedge"], default="chrome")
+    parser.add_argument(
+        "--browser", choices=["auto", "chrome", "msedge"], default="auto",
+        help="默认先尝试 Chrome，启动失败时自动使用 Edge",
+    )
     parser.add_argument("--width", type=int, default=540)
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--dpr", type=int, default=2)

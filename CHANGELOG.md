@@ -2,6 +2,7 @@
 
 ## 独立 Python 脚本（v0.1.1 补充附件）
 
+- 批量预览和导出默认先尝试 Chrome，未安装或启动失败时自动使用 Edge。仍可通过 `--browser` 指定浏览器。
 - 新增[独立 Python 示例](examples/python-script/README.md)，支持命令行和 Windows 批处理导出 PNG、MP4。[下载 Python 脚本版 ZIP](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-Python-Script.zip)。桌面版保持不变。
 
 ## v0.1.1 Beta
