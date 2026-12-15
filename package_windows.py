@@ -162,8 +162,12 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Tests require assertions enabled")
     os.chdir(ROOT)
+    from examples.package_script import package_script
+
     BUILD.mkdir(exist_ok=True)
     DIST.mkdir(exist_ok=True, parents=True)
+    if (DIST / "HTML-to-Video-Python-Script.zip").exists():
+        raise FileExistsError(f"请先将 {DIST} 中已有的 Python 脚本 ZIP 改名保存")
     archive = BUILD / "gyan.zip"
     tools = BUILD / "verified-9.1"
     encoder.prepare(
@@ -229,3 +233,7 @@ if __name__ == "__main__":
         licenses(folder)
         package(folder, tools, False)
         package(folder, tools, True)
+        package_script(stage)
+        (stage / "HTML-to-Video-Python-Script.zip").rename(
+            DIST / "HTML-to-Video-Python-Script.zip"
+        )

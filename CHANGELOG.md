@@ -1,5 +1,9 @@
 # 更新日志
 
+## 独立 Python 脚本（v0.1.1 补充附件）
+
+- 新增[独立 Python 示例](examples/python-script/README.md)，支持命令行和 Windows 批处理导出 PNG、MP4。[下载 Python 脚本版 ZIP](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-Python-Script.zip)。桌面版保持不变。
+
 ## v0.1.1 Beta
 
 [下载 Windows x64 便携版](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-v0.1.1-Windows-x64.zip) · [SHA-256 校验文件](https://github.com/Achilles-one/html-to-video/releases/download/v0.1.1/HTML-to-Video-v0.1.1-Windows-x64.zip.sha256) · [发布说明](https://github.com/Achilles-one/html-to-video/releases/tag/v0.1.1)

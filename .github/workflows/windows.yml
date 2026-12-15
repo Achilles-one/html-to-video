@@ -24,3 +24,9 @@ jobs:
             dist/HTML-to-Video-v0.1.1-Windows-x64.zip.sha256
           if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Python-script
+          path: dist/HTML-to-Video-Python-Script.zip
+          if-no-files-found: error
+          retention-days: 14
